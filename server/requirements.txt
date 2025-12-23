@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+redis
+qdrant-client
+groq
+pydantic
+python-dotenv
+langchain
