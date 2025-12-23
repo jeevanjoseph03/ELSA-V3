@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# ELSA V3.1 - The Advanced AI Therapist
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
+  <h3>Deep listening. Semantic Memory. Non-Judgmental Support.</h3>
+  <p>A flagship AI architecture transforming a simple chatbot into a production-grade digital confidante.</p>
+</div>
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Overview
 
-## React Compiler
+**ELSA (Emotional Life Support Assistant)** V3 is a state-of-the-art voice assistant designed to provide a safe, private, and empathetic space for users. Unlike basic wrappers, ELSA V3 uses a **Microservices Architecture** to enable persistence, long-term memory, and low-latency interaction.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Core Philosophy:**
+- **The Void UI:** A distraction-free minimalist interface ("Horizon") that focuses purely on the voice.
+- **Privacy First:** Conversations are stored locally (Redis) and processed via private API keys.
+- **Professional Engineering:** Built with Docker, FastAPI, and Vector Databases.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🏗️ Architecture
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+ELSA V3 employs a modern containerized stack:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Service | Technology | Purpose |
+|---------|------------|---------|
+| **Frontend** | React, Vite, Tailwind v4 | The Client. Handles Logic, Web Audio API, and Visuals. |
+| **Backend** | Python, FastAPI | The Brain. Manages sessions, orchestration, and security. |
+| **Memory** | Redis | **Short-Term Memory.** Persists chat history across sessions. |
+| **Deep Storage** | Qdrant | **Long-Term Memory.** (RAG) Stores embeddings to remember facts forever. |
+| **Intelligence** | Groq (Llama 3.3 70B) | **Reasoning.** Ultra-fast inference (~300 t/s). |
+| **Hearing** | Groq (Whisper V3) | **Ears.** State-of-the-art speech recognition. |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```mermaid
+graph LR
+    User -->|Voice| Frontend
+    Frontend -->|Audio Blob| STT[Groq Whisper]
+    Frontend -->|Text| Backend
+    Backend -->|Check Context| Redis
+    Backend -->|Function Call| Qdrant
+    Backend -->|Context + Query| LLM[Groq Llama 3]
+    LLM -->|Stream| Backend
+    Backend -->|Stream| Frontend
+    Frontend -->|TTS| Speaker
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚡ Quick Start (Recommended)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Run the entire stack with **Docker**.
+
+### Prerequisites
+1.  **Docker Desktop** installed.
+2.  A [Groq API Key](https://console.groq.com).
+
+### Installation
+1.  **Clone the Repo**:
+    ```bash
+    git clone https://github.com/jeevanjoseph03/ELSA-V3.git
+    cd ELSA-V3
+    ```
+
+2.  **Configure Secrets**:
+    Create a `.env` file in the root directory:
+    ```env
+    VITE_GROQ_API_KEY=gsk_your_key_here_...
+    ```
+
+3.  **Launch**:
+    ```bash
+    cd deployment
+    docker-compose up --build
+    ```
+
+    - **Frontend:** http://localhost:5173
+    - **Backend API:** http://localhost:8000/docs
+
+---
+
+## 🛠️ Development (Manual Mode)
+
+If you wish to develop without Docker:
+
+**1. Frontend (React)**
+```bash
+npm install
+npm run dev
 ```
+
+**2. Backend (FastAPI)**
+```bash
+cd server
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+*Note: You must have local instances of Redis (port 6379) and Qdrant (port 6333) running, or the Backend will fail to connect.*
+
+---
+
+## ✨ Features
+
+- **🗣️ Natural Conversation Loop**: Interruptible, streaming voice interaction.
+- **🌊 "The Void" Aesthetic**: A deep, calming UI with the "Horizon" visualizer.
+- **🧠 Hybrid Memory**: Remembers what you said 5 minutes ago (Redis) and 5 days ago (Qdrant).
+- **🔒 Production Security**: API keys are managed by the container environment, not exposed in client-side code (when using Backend).
+
+---
+
+## 📝 License
+
+MIT License. Built with ❤️ by [Jeevan Joseph](https://github.com/jeevanjoseph03).
